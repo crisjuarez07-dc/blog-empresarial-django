@@ -1,0 +1,49 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Bandeja de entrada — Blog Empresarial{% endblock %}
+
+{% block contenido %}
+<div class="row mb-3">
+    <div class="col">
+        <h2>Bandeja de entrada</h2>
+    </div>
+    <div class="col-auto">
+        <a href="{% url 'enviar_mensaje' %}" class="btn btn-dark">+ Nuevo mensaje</a>
+    </div>
+</div>
+
+{% if mensajes %}
+<table class="table table-striped table-hover shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>De</th>
+            <th>Asunto</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mensaje in mensajes %}
+        <tr>
+            <td>{{ mensaje.remitente.username }}</td>
+            <td>{{ mensaje.asunto }}</td>
+            <td>{{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</td>
+            <td>
+                {% if mensaje.leido %}
+                    <span class="badge bg-secondary">Leído</span>
+                {% else %}
+                    <span class="badge bg-success">Nuevo</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'ver_mensaje' mensaje.pk %}" class="btn btn-dark btn-sm">Ver</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No tienes mensajes aún.</div>
+{% endif %}
+{% endblock %}

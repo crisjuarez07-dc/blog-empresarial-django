@@ -1,0 +1,27 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Mensaje — Blog Empresarial{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">{{ mensaje.asunto }}</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    <strong>De:</strong> {{ mensaje.remitente.username }} —
+                    <strong>Fecha:</strong> {{ mensaje.fecha_envio|date:"d/m/Y H:i" }}
+                </p>
+                <hr>
+                <p>{{ mensaje.cuerpo }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'bandeja_entrada' %}" class="btn btn-dark btn-sm">← Volver</a>
+                <a href="{% url 'enviar_mensaje' %}" class="btn btn-outline-dark btn-sm">Responder</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
